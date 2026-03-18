@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Communication Exam Prep — Communicating for Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161a22;
+    --surface2: #1e2330;
+    --accent: #f0a500;
+    --accent2: #e05a2b;
+    --green: #2dd98f;
+    --red: #ff4e6a;
+    --blue: #4da8ff;
+    --text: #e8eaf0;
+    --muted: #8090a8;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d0f14 0%, #121825 50%, #0d0f14 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(240,165,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(224,90,43,0.15);
+    border: 1px solid rgba(224,90,43,0.4);
+    color: #e05a2b;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    max-width: 700px;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 560px;
+    margin-bottom: 20px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* PRIORITY LEGEND */
+  .legend {
+    display: flex;
+    gap: 20px;
+    padding: 12px 40px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .pill-high { background: rgba(255,78,106,0.2); color: #ff4e6a; border: 1px solid rgba(255,78,106,0.35); }
+  .pill-med { background: rgba(240,165,0,0.18); color: #f0a500; border: 1px solid rgba(240,165,0,0.35); }
+  .pill-low { background: rgba(77,168,255,0.15); color: #4da8ff; border: 1px solid rgba(77,168,255,0.3); }
+
+  /* MAIN LAYOUT */
+  .main { padding: 32px 40px; max-width: 1200px; margin: 0 auto; }
+
+  /* CHAPTER CARD */
+  .chapter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .chapter-card:hover { border-color: rgba(255,255,255,0.14); }
+
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .ch-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 28px;
+  }
+  .ch-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    flex: 1;
+  }
+  .ch-pages {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .chapter-body { padding: 20px 22px; }
+
+  /* TOPIC ROW */
+  .topic-section { margin-bottom: 22px; }
+  .topic-section:last-child { margin-bottom: 0; }
+  .section-label {
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .question-list { list-style: none; }
+  .question-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .question-item:last-child { border-bottom: none; }
+
+  .q-priority { flex-shrink: 0; margin-top: 2px; }
+  .q-content { flex: 1; }
+  .q-text {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 3px;
+  }
+  .q-hint {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .q-page {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    background: rgba(240,165,0,0.08);
+    border: 1px solid rgba(240,165,0,0.2);
+    padding: 1px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+    align-self: flex-start;
+  }
+
+  /* KEY CONCEPTS BOX */
+  .concepts-box {
+    background: rgba(45,217,143,0.06);
+    border: 1px solid rgba(45,217,143,0.2);
+    border-radius: 3px;
+    padding: 12px 16px;
+    margin-top: 14px;
+  }
+  .concepts-title {
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .concept-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .tag {
+    font-size: 11px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text);
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  /* WARNING BOX */
+  .warn-box {
+    background: rgba(255,78,106,0.07);
+    border: 1px solid rgba(255,78,106,0.25);
+    border-radius: 3px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #ff8fa0;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .warn-icon { flex-shrink: 0; }
+
+  /* QUICK REF TABLE */
+  .quick-ref {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  .qr-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  .td-chapter { color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+  .td-page { color: var(--accent); font-family: 'IBM Plex Mono', monospace; }
+  .td-topic { color: var(--text); font-weight: 500; }
+  .td-why { color: var(--muted); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px 40px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  @media (max-width: 640px) {
+    .hero, .main, .legend { padding-left: 18px; padding-right: 18px; }
+    .hero h1 { font-size: 26px; }
+    .chapter-header { flex-wrap: wrap; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">⚡ Exam in ~1 hour</div>
+  <h1>Business Communication<br><span>Exam Prep Guide</span></h1>
+  <p class="hero-sub">Predicted high-yield questions from <em>Communicating for Results: A Canadian Student's Guide</em> (5th ed.) — Carolyn Meyer | Oxford University Press 2020</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-dot" style="background:#ff4e6a"></div> HIGH PRIORITY — Very likely to appear</div>
+    <div class="stat"><div class="stat-dot" style="background:#f0a500"></div> MEDIUM PRIORITY — Common exam topics</div>
+    <div class="stat"><div class="stat-dot" style="background:#4da8ff"></div> LOW PRIORITY — Good to know</div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="pill pill-high">HIGH</span> Core concepts, likely scenarios</div>
+  <div class="legend-item"><span class="pill pill-med">MED</span> Supporting knowledge</div>
+  <div class="legend-item"><span class="pill pill-low">LOW</span> Peripheral / contextual</div>
+</div>
+
+<div class="main">
+
+  <!-- MASTER QUICK REFERENCE TABLE -->
+  <div class="quick-ref">
+    <div class="qr-title">📋 Master Chapter Map</div>
+    <table>
+      <thead><tr><th>Ch.</th><th>Topic</th><th>Pages</th><th>Exam Weight</th></tr></thead>
+      <tbody>
+        <tr><td class="td-chapter">1</td><td class="td-topic">Issues &amp; Trends in Professional Communication</td><td class="td-page">~29–77</td><td class="td-why"><span class="pill pill-med">MED</span> Ethics, professionalism, teamwork</td></tr>
+        <tr><td class="td-chapter">2</td><td class="td-topic">Getting the Message Across (Communication Process)</td><td class="td-page">~78–121</td><td class="td-why"><span class="pill pill-high">HIGH</span> Process, barriers, non-verbal, culture</td></tr>
+        <tr><td class="td-chapter">3</td><td class="td-topic">Planning, Writing, and Revising Business Messages</td><td class="td-page">~122–168</td><td class="td-why"><span class="pill pill-high">HIGH</span> Writing process, audience, purpose</td></tr>
+        <tr><td class="td-chapter">4</td><td class="td-topic">Business Style: Word Choice, Conciseness, Tone</td><td class="td-page">~169–209</td><td class="td-why"><span class="pill pill-high">HIGH</span> Plain language, tone strategies</td></tr>
+        <tr><td class="td-chapter">5</td><td class="td-topic">Business Style: Sentences &amp; Paragraphs</td><td class="td-page">~210–245</td><td class="td-why"><span class="pill pill-med">MED</span> Parallelism, active vs. passive</td></tr>
+        <tr><td class="td-chapter">6</td><td class="td-topic">Memorandums, E-mail, and Routine Messages</td><td class="td-page">~246–283</td><td class="td-why"><span class="pill pill-high">HIGH</span> Format, etiquette, writing plans</td></tr>
+        <tr><td class="td-chapter">7</td><td class="td-topic">Routine and Goodwill Messages</td><td class="td-page">~284–330</td><td class="td-why"><span class="pill pill-high">HIGH</span> Direct plan, claims, adjustments</td></tr>
+        <tr><td class="td-chapter">8</td><td class="td-topic">Delivering Unfavourable News</td><td class="td-page">~331–372</td><td class="td-why"><span class="pill pill-high">HIGH</span> Indirect/direct plan, buffers, refusals</td></tr>
+        <tr><td class="td-chapter">9</td><td class="td-topic">Persuasive Messages</td><td class="td-page">~373–411</td><td class="td-why"><span class="pill pill-high">HIGH</span> AIDA, appeals, sales letters</td></tr>
+        <tr><td class="td-chapter">10</td><td class="td-topic">Communicating for Employment</td><td class="td-page">~412–465</td><td class="td-why"><span class="pill pill-med">MED</span> Résumés, cover letters, interviews</td></tr>
+        <tr><td class="td-chapter">11</td><td class="td-topic">Informal Reports</td><td class="td-page">~466–540</td><td class="td-why"><span class="pill pill-med">MED</span> Types, formats, visuals/graphics</td></tr>
+        <tr><td class="td-chapter">12</td><td class="td-topic">Proposals and Formal Reports</td><td class="td-page">~541–592</td><td class="td-why"><span class="pill pill-med">MED</span> Elements, front/back matter</td></tr>
+        <tr><td class="td-chapter">13</td><td class="td-topic">Oral Communication</td><td class="td-page">~593–630</td><td class="td-why"><span class="pill pill-med">MED</span> Presentations, meetings, delivery</td></tr>
+        <tr><td class="td-chapter">14</td><td class="td-topic">Social Media &amp; Mobile Communications</td><td class="td-page">~631–668</td><td class="td-why"><span class="pill pill-low">LOW</span> Risks, benefits, best practices</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 2 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.2</span>
+      <span class="ch-title">Getting the Message Across — The Communication Process</span>
+      <span class="pill pill-high">HIGH PRIORITY</span>
+      <span class="ch-pages">pp. 78–121</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">🔥 Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">Describe the communication process model. Name and explain each element (sender, encoding, channel, decoding, receiver, feedback, noise).</div>
+              <div class="q-hint">Draw the model — it often appears as a diagram question</div>
+            </div>
+            <div class="q-page">p. ~82–85</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">Identify and explain at least 4 barriers to effective communication. How can each be overcome?</div>
+              <div class="q-hint">Physical, semantic, psychological, cultural barriers are all fair game</div>
+            </div>
+            <div class="q-page">p. ~85–88</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What is non-verbal communication? Name at least 5 components (kinesics, proxemics, paralanguage, etc.) and explain their role in business.</div>
+              <div class="q-hint">Mehrabian's 7%–38%–55% rule is very commonly tested</div>
+            </div>
+            <div class="q-page">p. ~91–100</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">Distinguish between high-context and low-context cultures. Give examples and explain the communication implications for Canadian business.</div>
+              <div class="q-hint">Japan = high-context; Canada/USA = low-context — know the differences clearly</div>
+            </div>
+            <div class="q-page">p. ~106–110</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">Explain the three directions of information flow within an organization: upward, downward, and horizontal. Give an example of each.</div>
+              <div class="q-hint">Also know about formal vs. informal channels (grapevine)</div>
+            </div>
+            <div class="q-page">p. ~101–105</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What is emotional intelligence (EQ)? Why is it important for workplace communication?</div>
+            </div>
+            <div class="q-page">p. ~89–91</div>
+          </li>
+        </ul>
+      </div>
+      <div class="concepts-box">
+        <div class="concepts-title">Key Terms to Know</div>
+        <div class="concept-tags">
+          <span class="tag">Encoding / Decoding</span>
+          <span class="tag">Noise / Interference</span>
+          <span class="tag">Feedback Loop</span>
+          <span class="tag">Kinesics (body language)</span>
+          <span class="tag">Proxemics (space)</span>
+          <span class="tag">Paralanguage</span>
+          <span class="tag">Chronemics (time)</span>
+          <span class="tag">Grapevine</span>
+          <span class="tag">High/Low-Context Culture</span>
+          <span class="tag">Emotional Intelligence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 3 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.3</span>
+      <span class="ch-title">Planning, Writing, and Revising Business Messages</span>
+      <span class="pill pill-high">HIGH PRIORITY</span>
+      <span class="ch-pages">pp. 122–168</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">🔥 Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">Describe the 5 stages of the writing process. Why is the planning (prewriting) stage the most important?</div>
+              <div class="q-hint">Stages: Prewriting → Organizing/Outlining → Drafting → Revising → Editing/Proofreading</div>
+            </div>
+            <div class="q-page">p. ~130–140</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What factors must you analyze before writing a business message? Explain the role of audience, purpose, channel, and tone.</div>
+              <div class="q-hint">PACT framework — Purpose, Audience, Channel, Tone</div>
+            </div>
+            <div class="q-page">p. ~126–135</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What is a discourse community? How does it affect how you write business messages?</div>
+            </div>
+            <div class="q-page">p. ~124–126</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">Explain the difference between direct and indirect writing approaches. When would you use each?</div>
+              <div class="q-hint">Direct = good/neutral news; Indirect = bad news/persuasion — this links to Chs. 7, 8, 9</div>
+            </div>
+            <div class="q-page">p. ~138–142</div>
+          </li>
+        </ul>
+      </div>
+      <div class="concepts-box">
+        <div class="concepts-title">Key Terms to Know</div>
+        <div class="concept-tags">
+          <span class="tag">Direct Writing Plan</span>
+          <span class="tag">Indirect Writing Plan</span>
+          <span class="tag">Prewriting / Freewriting</span>
+          <span class="tag">Mind Mapping</span>
+          <span class="tag">Genre &amp; Register</span>
+          <span class="tag">Discourse Community</span>
+          <span class="tag">Rhetorical Situation</span>
+          <span class="tag">5 Ws + H</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 4 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.4</span>
+      <span class="ch-title">Business Style: Word Choice, Conciseness, and Tone</span>
+      <span class="pill pill-high">HIGH PRIORITY</span>
+      <span class="ch-pages">pp. 169–209</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">🔥 Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What is "plain style" in business writing? List the 4 word-choice steps for plain, effective language.</div>
+              <div class="q-hint">Use familiar words; fresh language; specific/precise; factual/ethical</div>
+            </div>
+            <div class="q-page">p. ~172–185</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">Identify strategies for achieving conciseness. What are common wordiness problems (redundancies, clutter, empty phrases) to avoid?</div>
+              <div class="q-hint">Be able to rewrite a wordy sentence into a concise one — practical questions likely</div>
+            </div>
+            <div class="q-page">p. ~185–196</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">Explain how to maintain a positive, reader-focused, and inclusive tone in business writing. What is the "you-attitude"?</div>
+              <div class="q-hint">Reader benefits, positive framing, avoiding discriminatory language</div>
+            </div>
+            <div class="q-page">p. ~196–208</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What is the difference between personal and impersonal writing style? When is each appropriate in business communication?</div>
+            </div>
+            <div class="q-page">p. ~200–203</div>
+          </li>
+        </ul>
+      </div>
+      <div class="concepts-box">
+        <div class="concepts-title">Key Terms to Know</div>
+        <div class="concept-tags">
+          <span class="tag">Plain Style</span>
+          <span class="tag">You-Attitude</span>
+          <span class="tag">Connotation vs. Denotation</span>
+          <span class="tag">Jargon / Legalese</span>
+          <span class="tag">Euphemism</span>
+          <span class="tag">Redundancy</span>
+          <span class="tag">Inclusive Language</span>
+          <span class="tag">Sexist Language</span>
+          <span class="tag">Positive vs. Negative Phrasing</span>
+        </div>
+      </div>
+      <div class="warn-box">
+        <span class="warn-icon">⚠️</span>
+        <span>Be ready for rewrite exercises: you may be given a bad sentence and asked to improve it using plain language, conciseness, or positive tone principles.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 5 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.5</span>
+      <span class="ch-title">Business Style: Sentences and Paragraphs</span>
+      <span class="pill pill-med">MEDIUM PRIORITY</span>
+      <span class="ch-pages">pp. 210–245</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What is parallel structure (parallelism)? Identify and correct errors in parallel structure in a given sentence.</div>
+              <div class="q-hint">Very commonly tested in grammar/editing portions of business communication exams</div>
+            </div>
+            <div class="q-page">p. ~221–225</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">When should you use active voice vs. passive voice in business writing? Give examples of each.</div>
+              <div class="q-hint">Passive voice is used strategically in bad news messages to soften impact</div>
+            </div>
+            <div class="q-page">p. ~225–228</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What makes a paragraph effective? Explain the role of topic sentences, coherence, and appropriate paragraph length.</div>
+            </div>
+            <div class="q-page">p. ~233–240</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 6 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.6</span>
+      <span class="ch-title">Memorandums, E-mail, and Routine Messages</span>
+      <span class="pill pill-high">HIGH PRIORITY</span>
+      <span class="ch-pages">pp. 246–283</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">🔥 Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What are the required elements of a memo heading? How does memo organization differ from a letter?</div>
+              <div class="q-hint">TO / FROM / DATE / SUBJECT — know the format cold. You may be asked to write or correct one.</div>
+            </div>
+            <div class="q-page">p. ~248–255</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">List at least 6 e-mail etiquette guidelines. What common mistakes should be avoided in professional e-mail?</div>
+              <div class="q-hint">Subject lines, reply-all misuse, tone, salutations, attachments, length</div>
+            </div>
+            <div class="q-page">p. ~258–270</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">When should you use a memo vs. e-mail? What factors determine the appropriate channel choice?</div>
+            </div>
+            <div class="q-page">p. ~255–258</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">How do you format horizontal and vertical lists in memos and e-mail? What are the rules for introducing and punctuating lists?</div>
+            </div>
+            <div class="q-page">p. ~256–258</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 7 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.7</span>
+      <span class="ch-title">Routine and Goodwill Messages</span>
+      <span class="pill pill-high">HIGH PRIORITY</span>
+      <span class="ch-pages">pp. 284–330</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">🔥 Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">Explain the Direct Writing Plan. What type of messages use this plan, and what are its three parts?</div>
+              <div class="q-hint">Opening states the main point → Body details/explanation → Closing with action/goodwill</div>
+            </div>
+            <div class="q-page">p. ~286–292</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What is a claim letter? How should a claim letter be organized? What should the writer request?</div>
+            </div>
+            <div class="q-page">p. ~296–300</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What is a claims adjustment letter? How does an effective response handle a customer complaint while maintaining goodwill?</div>
+            </div>
+            <div class="q-page">p. ~305–310</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">Describe the key elements of a standard business letter (block format). What are the required letter components?</div>
+              <div class="q-hint">Date, inside address, salutation, body, complimentary close, signature block</div>
+            </div>
+            <div class="q-page">p. ~316–326</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What are goodwill messages? Name the 3 types and explain the purpose of each.</div>
+              <div class="q-hint">Thank-you, congratulations, sympathy — know when each is appropriate</div>
+            </div>
+            <div class="q-page">p. ~311–316</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 8 — HIGHEST PRIORITY -->
+  <div class="chapter-card" style="border-color: rgba(255,78,106,0.3);">
+    <div class="chapter-header" style="background: rgba(255,78,106,0.06);">
+      <span class="ch-num">CH.8</span>
+      <span class="ch-title">Delivering Unfavourable News</span>
+      <span class="pill pill-high">★ VERY HIGH PRIORITY</span>
+      <span class="ch-pages">pp. 331–372</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">🔥 Most Likely Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">Explain the Indirect Writing Plan for bad news messages. What are its 4 parts? When is it preferred over the direct plan?</div>
+              <div class="q-hint">Buffer → Reasons/Explanation → Bad News (de-emphasized) → Goodwill Closing</div>
+            </div>
+            <div class="q-page">p. ~337–345</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What is a "buffer" in a bad news message? List at least 4 effective buffer strategies with examples.</div>
+              <div class="q-hint">Appreciation, agreement, good news first, compliment, factual statement — these are very commonly tested</div>
+            </div>
+            <div class="q-page">p. ~338–340</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">List and explain 7 techniques for de-emphasizing bad news in a message. (e.g., passive voice, long sentences, positive language…)</div>
+              <div class="q-hint">This is a VERY likely multi-part question — know all 7 techniques</div>
+            </div>
+            <div class="q-page">p. ~340–343</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">When should you use the Direct Writing Plan for bad news (instead of indirect)? What are its advantages and limitations?</div>
+            </div>
+            <div class="q-page">p. ~345–348</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">How do you write an effective refusal of a claim? Write or identify the key steps in organizing a claim refusal using the indirect approach.</div>
+            </div>
+            <div class="q-page">p. ~351–355</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What is the purpose and structure of a job rejection letter? Why is the indirect approach preferred?</div>
+            </div>
+            <div class="q-page">p. ~355–360</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">When and how should a business apologize in a bad news message? What are the key functions of an apology?</div>
+            </div>
+            <div class="q-page">p. ~346–350</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">How should businesses respond to negative reviews/comments on social media? What are the key principles?</div>
+            </div>
+            <div class="q-page">p. ~361–365</div>
+          </li>
+        </ul>
+      </div>
+      <div class="warn-box">
+        <span class="warn-icon">⚠️</span>
+        <span><strong>Writing task alert:</strong> You are very likely to be asked to write a bad news message (refusal letter, credit denial, or announcement) using the indirect plan. Practice drafting a buffer, explanation, softened refusal, and positive close.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 9 — HIGH PRIORITY -->
+  <div class="chapter-card" style="border-color: rgba(240,165,0,0.25);">
+    <div class="chapter-header" style="background: rgba(240,165,0,0.05);">
+      <span class="ch-num">CH.9</span>
+      <span class="ch-title">Persuasive Messages</span>
+      <span class="pill pill-high">★ VERY HIGH PRIORITY</span>
+      <span class="ch-pages">pp. 373–411</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">🔥 Most Likely Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">Explain the AIDA writing plan for persuasive messages. What does each letter stand for, and what is the goal of each stage?</div>
+              <div class="q-hint">Attention → Interest → Desire → Action — this is the most tested framework in this chapter</div>
+            </div>
+            <div class="q-page">p. ~379–383</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What are the three types of persuasive appeals (ethos, pathos, logos)? Give a business example of each.</div>
+              <div class="q-hint">Credibility (ethos), emotion (pathos), logic/evidence (logos)</div>
+            </div>
+            <div class="q-page">p. ~377–380</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">How do you write an effective sales letter? What are the key components and opening strategies to capture attention?</div>
+            </div>
+            <div class="q-page">p. ~393–398</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">Describe the stages of a collection letter series. What are the 3–4 stages and what appeal is used at each stage?</div>
+              <div class="q-hint">Reminder → Inquiry → Demand/Ultimatum → Final Notice</div>
+            </div>
+            <div class="q-page">p. ~388–393</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">How do you write a persuasive favour/action request to someone outside your organization?</div>
+            </div>
+            <div class="q-page">p. ~383–387</div>
+          </li>
+        </ul>
+      </div>
+      <div class="concepts-box">
+        <div class="concepts-title">Key Terms to Know</div>
+        <div class="concept-tags">
+          <span class="tag">AIDA Plan</span>
+          <span class="tag">Ethos / Pathos / Logos</span>
+          <span class="tag">Credibility</span>
+          <span class="tag">Reader Benefits</span>
+          <span class="tag">Collection Letters</span>
+          <span class="tag">Fundraising Appeal</span>
+          <span class="tag">Central Selling Feature</span>
+          <span class="tag">Call to Action</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 10 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.10</span>
+      <span class="ch-title">Communicating for Employment</span>
+      <span class="pill pill-med">MEDIUM PRIORITY</span>
+      <span class="ch-pages">pp. 412–465</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What are the three types of résumé styles (chronological, functional/skills-based, combination)? When is each best used?</div>
+            </div>
+            <div class="q-page">p. ~428–436</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What are the required parts of a standard résumé? List and explain each section.</div>
+              <div class="q-hint">Contact info, objective/summary, education, experience, skills, references</div>
+            </div>
+            <div class="q-page">p. ~420–430</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">How does a solicited application letter differ from an unsolicited one? What are the key parts of a cover letter?</div>
+            </div>
+            <div class="q-page">p. ~440–450</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What are behavioural interview questions? How do you use the STAR method to answer them?</div>
+              <div class="q-hint">Situation, Task, Action, Result</div>
+            </div>
+            <div class="q-page">p. ~455–460</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 11 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.11</span>
+      <span class="ch-title">Informal Reports</span>
+      <span class="pill pill-med">MEDIUM PRIORITY</span>
+      <span class="ch-pages">pp. 466–540</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">Distinguish between informational and analytical reports. What is the purpose of each, and how do their structures differ?</div>
+            </div>
+            <div class="q-page">p. ~470–480</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What types of graphics/visuals are used in reports? When would you use a bar chart vs. a pie chart vs. a line graph?</div>
+            </div>
+            <div class="q-page">p. ~484–498</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What are the three main elements of a short report (introductory statement, findings, summary/conclusions/recommendations)?</div>
+            </div>
+            <div class="q-page">p. ~480–485</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 12 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.12</span>
+      <span class="ch-title">Proposals and Formal Reports</span>
+      <span class="pill pill-med">MEDIUM PRIORITY</span>
+      <span class="ch-pages">pp. 541–592</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What are the elements of a formal report? Identify and explain the front matter, body, and back matter components.</div>
+              <div class="q-hint">Front: title page, letter of transmittal, ToC, executive summary; Back: bibliography, appendices</div>
+            </div>
+            <div class="q-page">p. ~561–578</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What is the difference between a formal and informal proposal? What key elements must both include?</div>
+            </div>
+            <div class="q-page">p. ~544–555</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-low">LOW</span></div>
+            <div class="q-content">
+              <div class="q-text">What is the difference between primary and secondary research? Give examples of each in a business context.</div>
+            </div>
+            <div class="q-page">p. ~555–560</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 13 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.13</span>
+      <span class="ch-title">Oral Communication</span>
+      <span class="pill pill-med">MEDIUM PRIORITY</span>
+      <span class="ch-pages">pp. 593–630</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What are the four methods of oral presentation delivery? Compare their advantages and disadvantages.</div>
+              <div class="q-hint">Impromptu, memorized, manuscript, extemporaneous — know pros/cons of each</div>
+            </div>
+            <div class="q-page">p. ~616–620</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">How should you structure a presentation (three-part structure)? What belongs in the introduction, body, and conclusion?</div>
+            </div>
+            <div class="q-page">p. ~603–609</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What are the responsibilities of a meeting chair/facilitator? What is an agenda, and what should minutes include?</div>
+            </div>
+            <div class="q-page">p. ~622–628</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 1 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.1</span>
+      <span class="ch-title">Issues and Trends in Professional Communication</span>
+      <span class="pill pill-med">MEDIUM PRIORITY</span>
+      <span class="ch-pages">pp. 29–77</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-high">HIGH</span></div>
+            <div class="q-content">
+              <div class="q-text">What is ethical business communication? What are the key principles of ethics in professional communication?</div>
+            </div>
+            <div class="q-page">p. ~64–73</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What are the stages of team development (Tuckman's model)? How should conflict within a team be managed?</div>
+              <div class="q-hint">Forming → Storming → Norming → Performing (→ Adjourning)</div>
+            </div>
+            <div class="q-page">p. ~50–58</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What qualities define a "professional" in the workplace? What are professional boundaries and behaviours?</div>
+            </div>
+            <div class="q-page">p. ~38–46</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 14 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="ch-num">CH.14</span>
+      <span class="ch-title">Social Media and Mobile Communications</span>
+      <span class="pill pill-low">LOWER PRIORITY</span>
+      <span class="ch-pages">pp. 631–668</span>
+    </div>
+    <div class="chapter-body">
+      <div class="topic-section">
+        <div class="section-label">Predicted Exam Questions</div>
+        <ul class="question-list">
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-med">MED</span></div>
+            <div class="q-content">
+              <div class="q-text">What are the key risks and challenges of using social media for business communication?</div>
+              <div class="q-hint">Reputation risk, privacy, misinformation, viral complaints</div>
+            </div>
+            <div class="q-page">p. ~648–656</div>
+          </li>
+          <li class="question-item">
+            <div class="q-priority"><span class="pill pill-low">LOW</span></div>
+            <div class="q-content">
+              <div class="q-text">What types of social media are used in business? Identify blogs, micro-blogs, podcasts, and social networking sites and their business applications.</div>
+            </div>
+            <div class="q-page">p. ~634–645</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL QUICK TIPS -->
+  <div class="quick-ref" style="border-color: rgba(45,217,143,0.25);">
+    <div class="qr-title" style="color: var(--green);">⚡ Last-Minute Exam Tips</div>
+    <ul class="question-list">
+      <li class="question-item">
+        <div class="q-priority"><span style="color:var(--green); font-size:16px;">✓</span></div>
+        <div class="q-content">
+          <div class="q-text"><strong>Know the 3 writing plans cold:</strong> Direct Plan (Ch.7), Indirect Plan (Ch.8), AIDA/Persuasive Plan (Ch.9). These underpin most writing tasks.</div>
+        </div>
+      </li>
+      <li class="question-item">
+        <div class="q-priority"><span style="color:var(--green); font-size:16px;">✓</span></div>
+        <div class="q-content">
+          <div class="q-text"><strong>Buffer strategies (Ch.8) are frequently tested.</strong> Be able to name them and give examples: appreciation, good news first, compliment, neutral statement, agreement, reader benefit.</div>
+        </div>
+      </li>
+      <li class="question-item">
+        <div class="q-priority"><span style="color:var(--green); font-size:16px;">✓</span></div>
+        <div class="q-content">
+          <div class="q-text"><strong>Expect at least one writing/rewriting task.</strong> Practice converting a negative, wordy, or aggressive sentence into a positive, concise, reader-focused one.</div>
+        </div>
+      </li>
+      <li class="question-item">
+        <div class="q-priority"><span style="color:var(--green); font-size:16px;">✓</span></div>
+        <div class="q-content">
+          <div class="q-text"><strong>Definitions matter.</strong> The marginal glossary in the book contains key terms — scan it for each chapter. Definitions of terms like "ethos," "indirect plan," "buffer," "grapevine," "parallelism" often appear as short-answer questions.</div>
+        </div>
+      </li>
+      <li class="question-item">
+        <div class="q-priority"><span style="color:var(--green); font-size:16px;">✓</span></div>
+        <div class="q-content">
+          <div class="q-text"><strong>Use the book's checklists.</strong> Each chapter ends with a checklist and chapter review. If it's in the checklist, it's fair game.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="footer">
+  Communicating for Results — 5th Ed. (Meyer, 2020, Oxford University Press) &nbsp;|&nbsp; Open Book Exam Prep Guide &nbsp;|&nbsp; Good luck! 🍀
+</div>
+
+</body>
+</html>
